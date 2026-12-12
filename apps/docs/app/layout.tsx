@@ -28,6 +28,12 @@ export const metadata: Metadata = {
 		template: '%s | PromptBridge',
 	},
 	description,
+	// Setting `icons` here replaces the link Next derives from app/icon.svg,
+	// so the SVG favicon is listed explicitly next to the Apple touch icon.
+	icons: {
+		icon: { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+		apple: '/apple-touch-icon.png',
+	},
 	openGraph: {
 		title: 'PromptBridge for Divi | AI Text Drafting',
 		description,
