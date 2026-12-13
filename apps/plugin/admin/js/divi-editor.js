@@ -1,8 +1,9 @@
-/* global MDW_PBD_EDITOR */
 (function () {
 	'use strict';
 
+	const editor = window.MdwPbdDiviEditorData;
 	if (
+		!editor ||
 		!window.vendor?.wp?.element ||
 		!window.vendor?.wp?.hooks ||
 		!window.divi?.data
@@ -23,12 +24,10 @@
 		return String(attribute.desktop?.value || '');
 	};
 
-	const getCurrentText = (moduleId) => {
-		const attribute = window.divi.data
+	const getTextAttribute = (moduleId) =>
+		window.divi.data
 			.select('divi/edit-post')
 			.getModuleAttr(moduleId, ATTRIBUTE);
-		return attrText(attribute);
-	};
 
 	const digest = async (value) => {
 		const bytes = new TextEncoder().encode(value);
@@ -44,7 +43,7 @@
 			credentials: 'same-origin',
 			headers: {
 				'Content-Type': 'application/json',
-				'X-WP-Nonce': MDW_PBD_EDITOR.nonce,
+				'X-WP-Nonce': editor.nonce,
 				...(options?.headers || {}),
 			},
 		});
@@ -122,16 +121,24 @@
 		const close = () => overlay.remove();
 		cancel.addEventListener('click', close);
 		apply.addEventListener('click', () => {
-			if (getCurrentText(moduleId) !== baseline) {
+			const attribute = getTextAttribute(moduleId);
+			if (attrText(attribute) !== baseline) {
 				error.textContent =
 					'This field changed while generation ran. Cancel and generate again to avoid overwriting your edits.';
 				return;
 			}
+			const value =
+				typeof attribute?.setIn === 'function'
+					? attribute.setIn(['desktop', 'value'], textarea.value)
+					: {
+							...attribute,
+							desktop: { ...attribute?.desktop, value: textarea.value },
+						};
 			window.divi.data.dispatch('divi/edit-post').editModuleAttribute({
 				id: moduleId,
 				attrName: ATTRIBUTE,
-				value: { desktop: { value: textarea.value } },
-				subName: 'desktop.value',
+				value,
+				subName: false,
 			});
 			close();
 		});
@@ -146,14 +153,14 @@
 			'What should Codex change in this Text module?',
 		);
 		if (!instruction || !instruction.trim()) return;
-		const baseline = getCurrentText(moduleId);
-		const postId = new URLSearchParams(window.location.search).get('post');
+		const baseline = attrText(getTextAttribute(moduleId));
+		const postId = Number(editor.postId);
 		if (!postId || !window.crypto?.subtle)
 			throw new Error('Could not verify the current Divi page.');
-		const created = await request(MDW_PBD_EDITOR.jobsUrl, {
+		const created = await request(editor.jobsUrl, {
 			method: 'POST',
 			body: JSON.stringify({
-				postId: Number(postId),
+				postId,
 				moduleId,
 				prompt: instruction.trim(),
 				content: baseline,

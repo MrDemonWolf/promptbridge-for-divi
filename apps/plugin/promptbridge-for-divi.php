@@ -3,7 +3,7 @@
  * Plugin Name:       PromptBridge for Divi
  * Plugin URI:        https://github.com/MrDemonWolf/promptbridge-for-divi
  * Description:       Staging-alpha text generation for Divi 5 using an independently installed Codex runtime.
- * Version:           0.1.0-alpha.3
+ * Version:           0.1.0-alpha.4
  * Requires at least: 6.7
  * Requires PHP:      8.3
  * Author:            MrDemonWolf
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MDW_PBD_VERSION', '0.1.0-alpha.3' );
+define( 'MDW_PBD_VERSION', '0.1.0-alpha.4' );
 define( 'MDW_PBD_FILE', __FILE__ );
 define( 'MDW_PBD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MDW_PBD_URL', plugin_dir_url( __FILE__ ) );

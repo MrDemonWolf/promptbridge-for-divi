@@ -4,7 +4,7 @@ Tags: divi, codex, ai, diagnostics
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.1.0-alpha.3
+Stable tag: 0.1.0-alpha.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,8 +112,10 @@ Automatic installation remains under the site owner's WordPress settings.
 
 == Changelog ==
 
-= Unreleased =
+= 0.1.0-alpha.4 =
 
+* Load generation settings and the current page ID inside the Divi Visual Builder.
+* Keep existing responsive field values when applying generated desktop text.
 * Preserve backslashes in prompts, field content, and generated text.
 * Prevent duplicate processing of the same generation job.
 * Poll generation status on sites that use plain permalinks.
